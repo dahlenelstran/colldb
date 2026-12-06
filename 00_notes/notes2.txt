@@ -12,3 +12,9 @@ FEATURES
 - Moves and TV page simulate the shelves, like have everything in alphabetical order
 - display figures either in a list with no photos, or a grid layout with photos
 - Have the titles start in aurabesh but animate into english instead of having to hover
+
+DISPLAY CONFIG
+- slider for size of partition
+- display number of figures
+- number of figures per shelf
+- find set of tags that minimizes difference from each shelf from ideal

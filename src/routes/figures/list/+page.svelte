@@ -4,13 +4,21 @@
     export let data: PageData;
     import SWFig from "$lib/components/SWFig.svelte";
     import Grid from "$lib/components/Grid.svelte";
+    import Header from "$lib/components/Header.svelte";
 </script>
 
 <div class="container">
 
-    <h1 class="aurabesh">List of Star Wars Action Figures</h1>
-
-    <h4>{data.figs.length} total figures / {data.figs.filter(f => f.owned).length} owned ({data.figs.filter(f => f.owned).length / data.figs.length * 100}%)</h4>
+    <Header
+        title = "Star Wars Figures"
+        title_info = "{data.figs.length} total figures / {data.figs.filter(f => f.owned).length} owned ({data.figs.filter(f => f.owned).length / data.figs.length * 100}%)"
+        back_link = "/figures"
+        back_desc = "Figure Lines"
+        forward_1 = "/figures/stats"
+        desc_1 = "Statistics"
+        forward_2 = "/figures/create"
+        desc_2 = "Add a Figure"
+    />
 
     <Grid>
         {#each data.figs as x}

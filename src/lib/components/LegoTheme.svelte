@@ -6,20 +6,20 @@
     export let max_year = 0;
 </script>
 
-<a class="comp-link-wrapper" href={`/lego/theme/${id}`}>
-    <div class="comp">
-        <div class="comp-header">
-            <span class="comp-title">
-                {title}
-                <span class="comp-type"><em>{min_year} - {max_year}</em></span>
-            </span>
-            <span class="comp-badges">
-                {#if set_count === 1}
-                    {set_count} set
-                {:else}
-                    {set_count} sets
-                {/if}
-            </span>
-        </div>
+<a class="item-frame" href={`/lego/theme/${id}`}>
+    <div class="item-header">
+        <span class="item-title">
+            {title}
+        </span>
+        <span class="item-meta"><em>{min_year} - {max_year}</em></span>
     </div>
+    <span class="item-infobox">
+        <span class="item-info">
+            {#if set_count === 1}
+                {set_count} set
+            {:else}
+                {set_count} sets
+            {/if}
+        </span>
+    </span>
 </a>

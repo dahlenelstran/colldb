@@ -4,6 +4,7 @@
     export let data: PageData;
     import LegoSet from '$lib/components/LegoSet.svelte';
     import Grid from '$lib/components/Grid.svelte';
+    import Header from "$lib/components/Header.svelte";
 
     export let url: URL;
     let selectedYear = url?.searchParams.get('year') ?? '';
@@ -14,12 +15,34 @@
 
 <div class="container">
 
-    <h1 class="aurabesh">List of Lego Sets</h1>
+    <Header
+        title = "Lego Sets"
+        title_info = "{data.sets.length} total"
+        back_link = "/"
+        back_desc = "Home"
+        forward_1 = "/lego/theme"
+        desc_1 = "List of Themes"
+        forward_2 = "/lego/stats"
+        desc_2 = "Statistics"
+        forward_3 = "/lego/create"
+        desc_3 = "Add a LEGO Set"
+    />
+    
+    <Grid>
+        {#each data.sets as x}
+        <LegoSet
+            set_number = {x.set_number}
+            title = {x.title}
+            theme = {x.theme_title}
+            year = {x.year}
+            minifigs = {x.minifigs}
+            pieces = {x.pieces}
+        />
+        {/each}
+    </Grid>
+</div>
 
-    <p><a class="follow-link" href="/lego/stats">Statistics <icon class="nf nf-fa-forward" title="Edit"></icon></a></p>
-    <p><a class="follow-link" href="/lego/theme">Themes <icon class="nf nf-fa-forward" title="Edit"></icon></a></p>
-
-    <p><a class="follow-link" href="/lego/create">Add a Lego Set</a></p>
+<!-- Back from when I was doing filters lol 
 
     <form method="get" class="filters">
         <input type="text" name="search" placeholder="Search by Set Title..." bind:value={search} />
@@ -48,18 +71,4 @@
         <button type="submit">Search</button>
     </form>
 
-    <h4>{data.sets.length} results found</h4>
-    
-    <Grid>
-        {#each data.sets as x}
-        <LegoSet
-            set_number = {x.set_number}
-            title = {x.title}
-            theme = {x.theme_title}
-            year = {x.year}
-            minifigs = {x.minifigs}
-            pieces = {x.pieces}
-        />
-        {/each}
-    </Grid>
-</div>
+-->

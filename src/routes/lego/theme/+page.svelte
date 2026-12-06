@@ -4,6 +4,7 @@
     export let data: PageData;
     import LegoTheme from '$lib/components/LegoTheme.svelte';
     import Grid from '$lib/components/Grid.svelte';
+    import Header from "$lib/components/Header.svelte";
 
     let sortBy: 'alpha' | 'count' = 'alpha';
 
@@ -18,21 +19,25 @@
 </script>
 
 <div class="container">
-    <div class="back">
-        <p><a class="follow-link" href="/lego"><icon class="nf nf-fa-backward" title="Back"></icon> Back to All Themes</a></p>
-    </div>
 
-    <h1>Lego Themes</h1>
+    <Header
+        title = "Lego Themes"
+        title_info = "{data.themes.length} total"
+        back_link = "/lego"
+        back_desc = "All Sets"
+        forward_1 = "/lego/stats"
+        desc_1 = "Statistics"
+        forward_2 = "/lego/edit"
+        desc_2 = "Add a LEGO Set"
+    />
 
-    <h4>{data.themes.length} themes total</h4>
-
-    <label>
+    <!-- <label>
         Sort by:
         <select bind:value={sortBy}>
             <option value="alpha">Alphabetical</option>
             <option value="count">Number of Sets</option>
         </select>
-    </label>
+    </label> -->
 
     <Grid>
         {#each sortedThemes as theme}

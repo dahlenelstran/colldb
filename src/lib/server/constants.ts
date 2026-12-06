@@ -1,0 +1,1 @@
+export const missingImage = "https://res.cloudinary.com/dxrq4f1v7/image/upload/q_auto/f_auto/v1781475194/IMG_6344_k5ck10.jpg";

@@ -3,6 +3,7 @@
     import type { PageData } from './$types';
     export let data: PageData;
     import Disc from '$lib/components/Disc.svelte';
+    import Header from "$lib/components/Header.svelte";
     import Grid from '$lib/components/Grid.svelte';
 
     // Filters
@@ -20,9 +21,36 @@
 
 <div class="container">
 
-    <h1 class="aurabesh">List of Movies and TV Shows</h1>
+    <Header
+        title = "Movies and TV Shows"
+        title_info = "{data.discs.length} total"
+        back_link = "/"
+        back_desc = "Home"
+        forward_1 = "/movies_and_tv/stats"
+        desc_1 = "Statistics"
+        forward_2 = "/figures/create"
+        desc_2 = "Add a DVD"
+    />
 
-    <form method="get" class="filters">
+    <Grid>
+        {#each data.discs as x}
+
+        <Disc
+            title={x.title}
+            resolution={x.resolution}
+            id={x.id}
+            watched={x.watched}
+            type={x.type}
+            label={x.label}
+            steelbook={x.steelbook}
+        />
+        {/each}
+    </Grid>
+</div>
+
+
+
+    <!-- <form method="get" class="filters">
         <div>
             <label for="type">Type:</label>
             <select name="type" id="type" bind:value={selectedType}>
@@ -71,26 +99,4 @@
         <input type="text" name="search" placeholder="Search by title..." bind:value={search} />
         <button type="submit">Search</button>
         <button type="reset" onclick={() => { selectedType = ''; }}>Reset</button>
-    </form>
-
-    <h4> {data.discs.length} results found</h4>
-
-    <Grid>
-        {#each data.discs as x}
-
-        <Disc
-            title={x.title}
-            resolution={x.resolution}
-            id={x.id}
-            watched={x.watched}
-            type={x.type}
-            label={x.label}
-            steelbook={x.steelbook}
-        />
-        {/each}
-    </Grid>
-
-    <p><a class="follow-link" href="/movies_and_tv/create">Add a Movie or TV Show</a></p>
-
-    <p><a class="follow-link" href="/movies_and_tv/stats">Statistics</a></p>
-</div>
+    </form> -->

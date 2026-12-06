@@ -1,4 +1,5 @@
 import {pool} from "$lib/server/db"
+import { missingImage } from "$lib/server/constants";
 
 export async function load({ params }) { 
     const { id } = params;
@@ -8,7 +9,7 @@ export async function load({ params }) {
         const figData = figResult.rows;
 
         if (figData[0].image === null || figData[0].image === undefined) {
-            figData[0].image = "https://res.cloudinary.com/dxrq4f1v7/image/upload/q_auto/f_auto/v1781475194/IMG_6344_k5ck10.jpg";
+            figData[0].image = missingImage;
         }
 
         const figure = {

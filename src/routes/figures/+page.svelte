@@ -1,12 +1,21 @@
 <script lang="ts">
     import "$lib/assets/css/global.css";
+    import Header from "$lib/components/Header.svelte";
 </script>
 
 <div class="container">
 
-    <h1 class="aurabesh">List of Star Wars Action Figure Lines</h1>
-    <p>For a complete list of all figues, click <a href="/figures/list" class="follow-link">here</a>.</p>
-
-    <!-- Add some sort lines alphabetically or by release order -->
+    <Header
+        title = "Star Wars Figure Lines"
+        title_info = "X total"
+        back_link = "/"
+        back_desc = "Home"
+        forward_1 = "/figures/list"
+        desc_1 = "All Figures"
+        forward_2 = "/figures/stats"
+        desc_2 = "Statistics"
+        forward_3 = "/figures/create"
+        desc_3 = "Add a Figure"
+    />
 
 </div>

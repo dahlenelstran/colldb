@@ -7,28 +7,15 @@
     export let scale: number = 3.75;
 </script>
 
-<a class="comp-link-wrapper" href={`/figures/${id}`}>
-    <div class="comp">
-        <div class="comp-header">
-            <span class="comp-title">
-                {name}
-                <span class="comp-type"><em>{line_title}</em></span>
-            </span>
-            <span class="comp-badges">
-                {#if owned}
-                    <i class="nf nf-md-close_box yes-icon" title="Owned"></i>
-                {:else}
-                    <i class="nf nf-md-texture_box no-icon" title="Not Owned"></i>
-                {/if}
-            </span>
-        </div>
-        <div class="comp-meta">
-            <div>
-                <span>{media_source}</span>
-            </div>
-            <div>
-                <span class="date">{scale}" inch Scale</span>
-            </div>
-        </div>
+<a class="item-frame" href={`/figures/${id}`}>
+    <div class="item-header">
+        <div class="item-title">{name}</div>
+        <span class="item-meta"><em>{line_title}</em></span>
+    </div>
+    <div class="item-fillbox">
+        {#if owned}
+            <span class="item-fill"></span>
+        {/if}
     </div>
 </a>
+

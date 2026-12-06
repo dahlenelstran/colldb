@@ -1,5 +1,5 @@
 <nav class="navbar">
-    <a href="/"><img src="/p1clone.png" alt="Logo" class="navbar-logo" /></a>
+    <a href="/"><img src="maul3.png" alt="Logo" class="navbar-logo" /></a>
     <div class="navbar-links">
         <a href="/figures" class="nav-link">SW Figures</a>
         <a href="/nonswfigures" class="nav-link">Other Figures</a>
@@ -12,5 +12,6 @@
 <slot />
 
 <footer class="footer">
-    <p> <img src="/empire.png" alt="Imperial Logo" class="footer-png" />  If any issues appear, feel free to let Dahlen know at dahlenrocks@gmail.com. May the Force be with you! <img src="/rebel.png" alt="Rebel Logo" class="footer-png" /> </p>
+    <!-- <p> <img src="logos/empire.png" alt="Imperial Logo" class="footer-png" />  May the Force be with you <img src="logos/rebel.png" alt="Rebel Logo" class="footer-png" /> </p> -->
+     May the Force be with you
 </footer>
